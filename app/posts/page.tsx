@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getPosts } from "@/lib/posts";
 
 export default async function postsPage() {
-  await new Promise((resolve) => setTimeout(resolve, 1000));
+  //   await new Promise((resolve) => setTimeout(resolve, 1000));
 
   // 데이터 조회
   const posts = await getPosts();
