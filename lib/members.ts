@@ -20,3 +20,6 @@ export async function getMember(id: number): Promise<Member> {
 }
 
 // TODO: isVaildMemberId 함수 구현
+export function isValidMemberId(id: number): boolean {
+  return id >= 1 && id <= 2147483647 && Number.isInteger(id);
+}

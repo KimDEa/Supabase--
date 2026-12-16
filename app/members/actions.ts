@@ -1,6 +1,7 @@
 "use server";
 
 import { pool } from "@/lib/db";
+import { isValidMemberId } from "@/lib/members";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { resolve } from "path";
@@ -52,6 +53,8 @@ export async function updateMember(
   const email = String(formData.get("email")).trim();
   const name = String(formData.get("name")).trim();
 
+  if (!isValidMemberId(id)) return "잘못된 회원 번호입니다.";
+
   try {
     await pool.query(
       "UPDATE public.members SET email = $1, name = $2 WHERE id = $3",
@@ -73,6 +76,8 @@ export async function deleteMember(
   formData: FormData,
 ): Promise<string> {
   const id = Number(formData.get("id"));
+
+  if (!isValidMemberId(id)) return "잘못된 회원 번호입니다.";
   try {
     const result = await pool.query(
       "DELETE FROM public.members WHERE id = $1",
